@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://xrqvxtpmihb1"]
+
+[ext_resource type="Script" uid="uid://dfsa284rjccq7" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://bujcd2lkrn7dh" path="res://scripts/camera/orbit_camera.gd" id="2_gmlin"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lvxji"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p47bc"]
+albedo_color = Color(0.18, 0.38, 0.74, 1)
+roughness = 0.55
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_75vfm"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0owmy"]
+albedo_color = Color(1, 0.58, 0.12, 1)
+roughness = 0.32
+emission_enabled = true
+emission = Color(1, 0.45, 0.05, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_qek5x"]
+size = Vector3(0.5, 0.12, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5gtgg"]
+size = Vector3(0.18, 0.12, 0.64)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h17s1"]
+radius = 0.22
+
+[node name="Player" type="CharacterBody3D" unique_id=307847619]
+collision_layer = 2
+floor_constant_speed = true
+floor_max_angle = 0.87266463
+floor_snap_length = 0.25
+safe_margin = 0.01
+script = ExtResource("1_dovo2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=190563025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_lvxji")
+
+[node name="Visual" type="Node3D" parent="." unique_id=673327048]
+
+[node name="Model" type="Node3D" parent="Visual" unique_id=1927586471]
+
+[node name="Body" type="MeshInstance3D" parent="Visual/Model" unique_id=933960345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_p47bc")
+mesh = SubResource("CapsuleMesh_75vfm")
+
+[node name="Visor" type="MeshInstance3D" parent="Visual/Model" unique_id=2040363312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, -0.38)
+material_override = SubResource("StandardMaterial3D_0owmy")
+mesh = SubResource("BoxMesh_qek5x")
+
+[node name="HeadingMarker" type="MeshInstance3D" parent="Visual/Model" unique_id=164033778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, -0.36)
+material_override = SubResource("StandardMaterial3D_0owmy")
+mesh = SubResource("BoxMesh_5gtgg")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=211450208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+script = ExtResource("2_gmlin")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=790168760]
+transform = Transform3D(1, 0, 0, 0, 0.9612617, 0.27563736, 0, -0.27563736, 0.9612617, 0, 0, 0)
+shape = SubResource("SphereShape3D_h17s1")
+spring_length = 4.35
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=1242316240]
+current = true
+fov = 68.0
+far = 250.0

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://chcmkoctjcumq"]
+
+[ext_resource type="PackedScene" uid="uid://c84jbu6nt3dj" path="res://scenes/levels/test_arena.tscn" id="1_l3cfh"]
+[ext_resource type="PackedScene" uid="uid://xrqvxtpmihb1" path="res://scenes/player/player.tscn" id="2_6q06x"]
+[ext_resource type="PackedScene" uid="uid://dny4luf5twnf3" path="res://scenes/ui/controls_hint.tscn" id="4_hujxm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yyfjg"]
+sky_top_color = Color(0.31, 0.52, 0.86, 1)
+sky_horizon_color = Color(0.74, 0.82, 0.88, 1)
+sky_curve = 0.08
+ground_bottom_color = Color(0.16, 0.18, 0.16, 1)
+ground_horizon_color = Color(0.52, 0.56, 0.52, 1)
+ground_curve = 0.05
+
+[sub_resource type="Sky" id="Sky_b1x3f"]
+sky_material = SubResource("ProceduralSkyMaterial_yyfjg")
+
+[sub_resource type="Environment" id="Environment_a8run"]
+background_mode = 2
+sky = SubResource("Sky_b1x3f")
+ambient_light_source = 3
+ambient_light_energy = 0.75
+tonemap_mode = 3
+
+[node name="Main" type="Node3D" unique_id=450258244]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=746454865]
+environment = SubResource("Environment_a8run")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=124041383]
+transform = Transform3D(0.809017, -0.46318108, 0.36187676, 0, 0.6156615, 0.7880107, -0.58778524, -0.63751405, 0.4980806, 0, 0, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 70.0
+
+[node name="TestArena" type="Node3D" parent="." unique_id=1660695870 instance=ExtResource("1_l3cfh")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=307847619 instance=ExtResource("2_6q06x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12)
+
+[node name="ControlsHint" type="CanvasLayer" parent="." unique_id=488522878 instance=ExtResource("4_hujxm")]
