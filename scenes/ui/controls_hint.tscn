@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dny4luf5twnf3"]
+
+[node name="ControlsHint" type="CanvasLayer" unique_id=488522878]
+layer = 10
+
+[node name="Hint" type="Label" parent="." unique_id=2014189455]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -84.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.96, 0.96, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.07, 0.92)
+theme_override_constants/outline_size = 8
+text = "WASD 移動    Shift 衝刺    Space 跳躍
+滑鼠 旋轉視角    Esc 釋放游標    點擊畫面重新鎖定"
+vertical_alignment = 2
+autowrap_mode = 3
