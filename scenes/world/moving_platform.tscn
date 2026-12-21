@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://sxa4vqavljse"]
+
+[ext_resource type="Script" uid="uid://ctgg7y38b15h7" path="res://scripts/world/moving_platform.gd" id="1_platform"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(3.2, 0.35, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_platform"]
+albedo_color = Color(0.3, 0.66, 0.72, 1)
+roughness = 0.62
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(3.2, 0.35, 3.2)
+
+[node name="MovingPlatform" type="AnimatableBody3D"]
+collision_mask = 1
+process_physics_priority = -20
+script = ExtResource("1_platform")
+sync_to_physics = true
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_platform")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_platform")
